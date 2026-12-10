@@ -2,9 +2,9 @@
 
 **Quality engineering on real factory data:** statistical process control (SPC), process capability (Cp/Cpk),
 root-cause analysis with a defect Pareto, and a machine-learning model that flags units likely to fail,
-with tables ready for a Power BI dashboard.
+and a 4-page Power BI dashboard.
 
-`Python` · `pandas` · `scikit-learn` · `SciPy` · `matplotlib` · `Power BI` · `SPC` · `Six Sigma`
+`Python` · `pandas` · `scikit-learn` · `SciPy` · `matplotlib` · `Power BI` · `DAX` · `SPC` · `Six Sigma`
 
 ---
 
@@ -122,10 +122,14 @@ produce** (excess signals). Noisy sensors that flag every unit therefore don't d
    drift alarms, because failure modes change over time.
 
 ## Power BI dashboard
-`run_analysis.py` exports tidy tables to [`powerbi/data/`](powerbi/data/). Build steps, a data model, DAX measures
-and a theme are in [`powerbi/README.md`](powerbi/README.md). The 4 pages are: **Line Overview** (KPIs + p-chart),
-**SPC & Capability** (I-MR with a sensor slicer, Cp/Cpk table), **Root Cause** (Pareto + importance) and
-**Failure Risk** (model results per window).
+A 4-page dashboard: **[`powerbi/SECOM_Quality_Dashboard.pbix`](powerbi/SECOM_Quality_Dashboard.pbix)**.
+It is built **as code**: [`powerbi/build_pbip.py`](powerbi/build_pbip.py) generates the semantic model (TMDL + DAX
+measures) and the report pages (PBIR). Details are in [`powerbi/README.md`](powerbi/README.md).
+
+![Power BI: line overview](powerbi/screenshots/1_line_overview.jpg)
+![Power BI: SPC & capability](powerbi/screenshots/2_spc_capability.jpg)
+![Power BI: root cause](powerbi/screenshots/3_root_cause.jpg)
+![Power BI: failure risk](powerbi/screenshots/4_failure_risk.jpg)
 
 ## Project structure
 ```
@@ -135,11 +139,17 @@ and a theme are in [`powerbi/README.md`](powerbi/README.md). The 4 pages are: **
 │   ├── spc.py                I-MR, Western Electric rules, p-chart, Cp/Cpk/Pp/Ppk
 │   ├── rootcause.py          OOC signals, defect Pareto, univariate tests, RF importance
 │   ├── model.py              models, CV, walk-forward backtest, threshold tuning
-│   └── figures.py            report charts
+│   ├── figures.py            report charts
+│   └── powerbi_export.py     dashboard-ready tables
 ├── notebooks/secom_quality_analysis.ipynb   guided walkthrough
 ├── run_analysis.py           runs the whole pipeline
 ├── reports/                  figures/ + summary.json
-└── powerbi/                  dashboard data, DAX measures, theme
+└── powerbi/
+    ├── SECOM_Quality_Dashboard.pbix   finished dashboard
+    ├── build_pbip.py          generates the dashboard (TMDL model + PBIR report) from code
+    ├── pbip/                  generated Power BI Project source
+    ├── data/                  tables the dashboard loads
+    └── screenshots/
 ```
 
 ## How to run

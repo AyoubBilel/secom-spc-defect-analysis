@@ -1,0 +1,104 @@
+table p_chart_daily
+	lineageTag: 06ff1903-f824-4523-b0b6-66faa13bc1a4
+
+	measure 'Daily Fail Rate' = DIVIDE(SUM(p_chart_daily[fails]), SUM(p_chart_daily[units]))
+		formatString: 0.0%
+		lineageTag: 88c3ad1d-aea3-477c-a3f8-729a63a927b8
+
+	measure p-bar = MAX(p_chart_daily[center])
+		formatString: 0.0%
+		lineageTag: 3e9986a6-4f31-494e-aa1c-c3c904398bbf
+
+	measure 'UCL (p)' = MAX(p_chart_daily[ucl])
+		formatString: 0.0%
+		lineageTag: 58bd6b0b-42d7-4d82-9b1a-df0c1e9a4441
+
+	measure 'OOC Days' = CALCULATE(COUNTROWS(p_chart_daily), p_chart_daily[out_of_control] = TRUE())
+		formatString: #,0
+		lineageTag: ee0d16b3-437f-45ea-8000-ff0fe9299198
+
+	measure 'Production Days' = COUNTROWS(p_chart_daily)
+		formatString: #,0
+		lineageTag: e6d3d8f8-5c08-486d-b5c3-5db568e0afdb
+
+	column period
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6d8ea7a5-3b1e-403b-b6c6-0743479413bb
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: 350fb2b7-076c-4727-9929-ee55316a3e88
+		summarizeBy: none
+		sourceColumn: units
+
+		annotation SummarizationSetBy = User
+
+	column fails
+		dataType: int64
+		formatString: 0
+		lineageTag: e6c373e0-6275-46cd-90d2-b3eb0ded4725
+		summarizeBy: none
+		sourceColumn: fails
+
+		annotation SummarizationSetBy = User
+
+	column p
+		dataType: double
+		lineageTag: f65f403e-e93d-450b-b155-43398770a565
+		summarizeBy: none
+		sourceColumn: p
+
+		annotation SummarizationSetBy = User
+
+	column center
+		dataType: double
+		lineageTag: e08e8204-2fdc-4eb9-b420-18c606143a8a
+		summarizeBy: none
+		sourceColumn: center
+
+		annotation SummarizationSetBy = User
+
+	column ucl
+		dataType: double
+		lineageTag: 08ff9f6c-64fc-4dda-b34a-a2c4304cb43c
+		summarizeBy: none
+		sourceColumn: ucl
+
+		annotation SummarizationSetBy = User
+
+	column lcl
+		dataType: double
+		lineageTag: 4f5ce864-9e45-4a50-b97e-539bbe4baf1f
+		summarizeBy: none
+		sourceColumn: lcl
+
+		annotation SummarizationSetBy = User
+
+	column out_of_control
+		dataType: boolean
+		lineageTag: e5110f75-4a5b-4b93-98c5-1dd30edc6700
+		summarizeBy: none
+		sourceColumn: out_of_control
+
+		annotation SummarizationSetBy = User
+
+	partition p_chart_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "p_chart_daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period", type date}, {"units", Int64.Type}, {"fails", Int64.Type}, {"p", type number}, {"center", type number}, {"ucl", type number}, {"lcl", type number}, {"out_of_control", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

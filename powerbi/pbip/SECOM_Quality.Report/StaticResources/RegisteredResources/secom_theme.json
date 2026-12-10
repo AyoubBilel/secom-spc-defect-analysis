@@ -1,0 +1,22 @@
+{
+  "name": "SECOM Quality",
+  "dataColors": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#666666"
+  ],
+  "good": "#0aac23",
+  "neutral": "#fbb315",
+  "bad": "#dc3c3d",
+  "maximum": "#1757ac",
+  "center": "#efefef",
+  "minimum": "#cce3fd",
+  "background": "#ffffff",
+  "foreground": "#191919",
+  "tableAccent": "#257de0"
+}

@@ -1,0 +1,68 @@
+table feature_ranking
+	lineageTag: 67006efd-818a-4ad2-86f1-9299efb1d41d
+
+	measure Importance = CALCULATE(SUM(feature_ranking[rf_importance]), feature_ranking[importance_rank] <= 15)
+		formatString: 0.000
+		lineageTag: 41f91e1e-1efb-414b-a45c-89ff6673f9ac
+
+	column feature
+		dataType: string
+		lineageTag: 7e04bf98-9e86-43d0-9853-b11e01f4b579
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = User
+
+	column rf_importance
+		dataType: double
+		lineageTag: ed2fe453-baf2-406d-b42f-7bd8a5af1e32
+		summarizeBy: none
+		sourceColumn: rf_importance
+
+		annotation SummarizationSetBy = User
+
+	column median_fail
+		dataType: double
+		lineageTag: 0a180cdf-04d3-4880-bf4f-a0f3cdfc0ad8
+		summarizeBy: none
+		sourceColumn: median_fail
+
+		annotation SummarizationSetBy = User
+
+	column median_pass
+		dataType: double
+		lineageTag: 46cb1999-6e7e-488c-8f99-e3918fb2ce88
+		summarizeBy: none
+		sourceColumn: median_pass
+
+		annotation SummarizationSetBy = User
+
+	column mw_pvalue
+		dataType: double
+		lineageTag: c901ded0-4514-4333-b49f-6552ec7922dc
+		summarizeBy: none
+		sourceColumn: mw_pvalue
+
+		annotation SummarizationSetBy = User
+
+	column importance_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 48878945-a5dd-47da-9494-29beb11be830
+		summarizeBy: none
+		sourceColumn: importance_rank
+
+		annotation SummarizationSetBy = User
+
+	partition feature_ranking = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "feature_ranking.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"feature", type text}, {"rf_importance", type number}, {"median_fail", type number}, {"median_pass", type number}, {"mw_pvalue", type number}, {"importance_rank", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

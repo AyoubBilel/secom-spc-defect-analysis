@@ -1,0 +1,27 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","fact_units","p_chart_daily","spc_points","key_sensors","capability_all_sensors","defect_pareto","feature_ranking","model_metrics","model_walk_forward_windows"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_units
+ref table p_chart_daily
+ref table spc_points
+ref table key_sensors
+ref table capability_all_sensors
+ref table defect_pareto
+ref table feature_ranking
+ref table model_metrics
+ref table model_walk_forward_windows
+
+ref cultureInfo en-GB
+

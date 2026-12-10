@@ -1,0 +1,184 @@
+table model_walk_forward_windows
+	lineageTag: 738ddd74-284f-4b79-9e76-c5eac4f33024
+
+	measure 'Window ROC-AUC' = AVERAGE(model_walk_forward_windows[roc_auc])
+		formatString: 0.00
+		lineageTag: 1d71cdd3-079e-4410-8588-167d2734bfa9
+
+	measure 'Window Fail Rate' = DIVIDE(SUM(model_walk_forward_windows[fails]), SUM(model_walk_forward_windows[units]))
+		formatString: 0.0%
+		lineageTag: dd6a0c5a-b10f-458b-93a3-a046a6eff74a
+
+	column model
+		dataType: string
+		lineageTag: 8e0ebb9c-4657-403d-a4fb-a47a49eda128
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column window
+		dataType: int64
+		formatString: 0
+		lineageTag: 8525edad-154e-4a17-8aa7-bf10950350d6
+		summarizeBy: none
+		sourceColumn: window
+
+		annotation SummarizationSetBy = User
+
+	column start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ef999020-ba53-4f82-afc3-a0a5105a3c21
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = User
+
+	column end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5daea482-3aa7-4438-b7db-95d1c05ed310
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = User
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: a1bd8734-d58d-4476-ab7f-a72f47ad03e2
+		summarizeBy: none
+		sourceColumn: units
+
+		annotation SummarizationSetBy = User
+
+	column fails
+		dataType: int64
+		formatString: 0
+		lineageTag: fbe9283e-177f-417b-a0a4-5a465bc33cfe
+		summarizeBy: none
+		sourceColumn: fails
+
+		annotation SummarizationSetBy = User
+
+	column roc_auc
+		dataType: double
+		lineageTag: 81c7d172-a4e1-46b1-8cd7-f19f4ddcb7b8
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = User
+
+	column pr_auc
+		dataType: double
+		lineageTag: cdca257c-358e-49ee-a59e-19ae20e2c5e5
+		summarizeBy: none
+		sourceColumn: pr_auc
+
+		annotation SummarizationSetBy = User
+
+	column baseline_pr_auc
+		dataType: double
+		lineageTag: 26850403-a8e5-4e01-b4f8-cdcfce645dd1
+		summarizeBy: none
+		sourceColumn: baseline_pr_auc
+
+		annotation SummarizationSetBy = User
+
+	column threshold
+		dataType: double
+		lineageTag: 2d564912-1d1f-47cf-8726-1e748ae8640e
+		summarizeBy: none
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = User
+
+	column recall
+		dataType: double
+		lineageTag: 7383a2ea-f665-4549-a175-80a315189037
+		summarizeBy: none
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = User
+
+	column precision
+		dataType: double
+		lineageTag: 832535ad-db81-45c2-b29e-a69b7b2b29c8
+		summarizeBy: none
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = User
+
+	column f2
+		dataType: double
+		lineageTag: eb985fe4-f6d7-4360-9349-139b515cb709
+		summarizeBy: none
+		sourceColumn: f2
+
+		annotation SummarizationSetBy = User
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: ba3d106e-cd51-48d8-9804-8a1daf6d5bea
+		summarizeBy: none
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = User
+
+	column fp
+		dataType: int64
+		formatString: 0
+		lineageTag: 65337a9b-a0d5-4c3d-9f7a-69c669213519
+		summarizeBy: none
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = User
+
+	column fn
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e882256-14af-4db5-95a9-0c1698c86cba
+		summarizeBy: none
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = User
+
+	column tn
+		dataType: int64
+		formatString: 0
+		lineageTag: e0a07ff5-6208-482b-9640-b73fdf43057e
+		summarizeBy: none
+		sourceColumn: tn
+
+		annotation SummarizationSetBy = User
+
+	column flagged_pct
+		dataType: double
+		lineageTag: 84cb4e1b-145a-4454-8130-aff7e795bd98
+		summarizeBy: none
+		sourceColumn: flagged_pct
+
+		annotation SummarizationSetBy = User
+
+	column window_label
+		dataType: string
+		lineageTag: eb1846be-f582-4391-9e19-af07505ccdf5
+		summarizeBy: none
+		sourceColumn: window_label
+
+		annotation SummarizationSetBy = User
+
+	partition model_walk_forward_windows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_walk_forward_windows.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"window", Int64.Type}, {"start", type datetime}, {"end", type datetime}, {"units", Int64.Type}, {"fails", Int64.Type}, {"roc_auc", type number}, {"pr_auc", type number}, {"baseline_pr_auc", type number}, {"threshold", type number}, {"recall", type number}, {"precision", type number}, {"f2", type number}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"fn", Int64.Type}, {"tn", Int64.Type}, {"flagged_pct", type number}, {"window_label", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

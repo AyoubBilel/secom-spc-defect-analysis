@@ -1,0 +1,201 @@
+table spc_points
+	lineageTag: 2620dc09-7103-4f5f-9f3d-9df50f2b844c
+
+	measure Reading = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(spc_points[value]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: 978636a9-c850-4293-a219-951fa18da9ed
+
+	measure 'Upper Control Limit' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(MAX(spc_points[ucl]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: ffadd0ac-0876-4625-91a1-aba29ec9cece
+
+	measure 'Center Line' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(MAX(spc_points[center]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: 2c22fc6a-7098-4ac1-964e-ad761f389d6d
+
+	measure 'Lower Control Limit' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(MAX(spc_points[lcl]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: 5f0d73e6-14b1-477f-958c-1622dcb906c1
+
+	measure 'Beyond 3 Sigma' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(spc_points[value]), spc_points[feature] = f, spc_points[rule1_beyond_3sigma] = TRUE())
+		formatString: 0.000
+		lineageTag: 91c32d08-8ac0-4ba7-a22d-c69132ffb3a7
+
+	measure 'Moving Range' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(spc_points[mr]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: 562d5dc2-fb9d-41fc-9888-fc399b13dc7a
+
+	measure 'MR UCL' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(MAX(spc_points[mr_ucl]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: 489551e2-cef0-47c7-a1e4-574a77920f4f
+
+	measure MR-bar = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(MAX(spc_points[mr_bar]), spc_points[feature] = f)
+		formatString: 0.000
+		lineageTag: 9c3bb2df-99ff-409f-ad38-31320cfb1db5
+
+	measure 'Selected Sensor' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN f
+		lineageTag: 704b1216-ed11-45e5-ab4e-52c7b9f7015e
+
+	measure 'Violation Rate (Phase II)' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(DIVIDE(COUNTROWS(FILTER(spc_points, spc_points[any_violation])), COUNTROWS(spc_points)), spc_points[feature] = f, spc_points[phase] = "Phase II (monitoring)")
+		formatString: 0.0%
+		lineageTag: 6902b853-2742-4308-bf89-94faa42d66aa
+
+	column feature
+		dataType: string
+		lineageTag: 0fd7769b-5de2-4acb-bfa6-1c5995bad2cd
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = User
+
+	column unit_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 79fb8e79-c8a9-4f6c-808b-adcf3b5627c5
+		summarizeBy: none
+		sourceColumn: unit_id
+
+		annotation SummarizationSetBy = User
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5516d0a4-8c38-402f-b21d-e02eab19f6ab
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = User
+
+	column is_fail
+		dataType: int64
+		formatString: 0
+		lineageTag: 7082e480-8a16-4aa6-be49-b54ae6b08f0e
+		summarizeBy: none
+		sourceColumn: is_fail
+
+		annotation SummarizationSetBy = User
+
+	column value
+		dataType: double
+		lineageTag: 11aac645-30e3-49b9-8daf-80bcd35bdca3
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = User
+
+	column mr
+		dataType: double
+		lineageTag: dc26c290-5d34-414c-9bb1-7604f9965aa6
+		summarizeBy: none
+		sourceColumn: mr
+
+		annotation SummarizationSetBy = User
+
+	column rule1_beyond_3sigma
+		dataType: boolean
+		lineageTag: dd122468-ae3e-47f9-83a8-68a5837313eb
+		summarizeBy: none
+		sourceColumn: rule1_beyond_3sigma
+
+		annotation SummarizationSetBy = User
+
+	column rule2_2of3_beyond_2sigma
+		dataType: boolean
+		lineageTag: 44d5009f-b9d4-456f-8a39-088883931a4a
+		summarizeBy: none
+		sourceColumn: rule2_2of3_beyond_2sigma
+
+		annotation SummarizationSetBy = User
+
+	column rule3_4of5_beyond_1sigma
+		dataType: boolean
+		lineageTag: 985789f3-764d-45e8-9e69-9753d78458e2
+		summarizeBy: none
+		sourceColumn: rule3_4of5_beyond_1sigma
+
+		annotation SummarizationSetBy = User
+
+	column rule4_8_same_side
+		dataType: boolean
+		lineageTag: 209928b4-1d22-4ecb-a11e-53c40f35c0ac
+		summarizeBy: none
+		sourceColumn: rule4_8_same_side
+
+		annotation SummarizationSetBy = User
+
+	column any_violation
+		dataType: boolean
+		lineageTag: 6347c81b-7e07-408e-83ec-18724ee8ca80
+		summarizeBy: none
+		sourceColumn: any_violation
+
+		annotation SummarizationSetBy = User
+
+	column phase
+		dataType: string
+		lineageTag: a38c6290-1703-4f1a-9bbd-7d5663519e27
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = User
+
+	column center
+		dataType: double
+		lineageTag: a0bcec17-e353-400b-8377-7c7c6e8d2ac9
+		summarizeBy: none
+		sourceColumn: center
+
+		annotation SummarizationSetBy = User
+
+	column sigma
+		dataType: double
+		lineageTag: 58a39ec4-ecd4-4e96-af02-92c367dbb081
+		summarizeBy: none
+		sourceColumn: sigma
+
+		annotation SummarizationSetBy = User
+
+	column ucl
+		dataType: double
+		lineageTag: 721995fa-ee90-441e-a395-6c1aea687c44
+		summarizeBy: none
+		sourceColumn: ucl
+
+		annotation SummarizationSetBy = User
+
+	column lcl
+		dataType: double
+		lineageTag: f66db6d2-3270-46ec-b3b4-079ac2a09fd2
+		summarizeBy: none
+		sourceColumn: lcl
+
+		annotation SummarizationSetBy = User
+
+	column mr_bar
+		dataType: double
+		lineageTag: ad72daf1-1702-4ea3-9d78-d45ed8f7194a
+		summarizeBy: none
+		sourceColumn: mr_bar
+
+		annotation SummarizationSetBy = User
+
+	column mr_ucl
+		dataType: double
+		lineageTag: 9e384845-ce75-4772-ba57-5f2921f81b11
+		summarizeBy: none
+		sourceColumn: mr_ucl
+
+		annotation SummarizationSetBy = User
+
+	partition spc_points = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "spc_points.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"feature", type text}, {"unit_id", Int64.Type}, {"timestamp", type datetime}, {"is_fail", Int64.Type}, {"value", type number}, {"mr", type number}, {"rule1_beyond_3sigma", type logical}, {"rule2_2of3_beyond_2sigma", type logical}, {"rule3_4of5_beyond_1sigma", type logical}, {"rule4_8_same_side", type logical}, {"any_violation", type logical}, {"phase", type text}, {"center", type number}, {"sigma", type number}, {"ucl", type number}, {"lcl", type number}, {"mr_bar", type number}, {"mr_ucl", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

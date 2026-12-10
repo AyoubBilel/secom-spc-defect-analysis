@@ -12,6 +12,7 @@ import pandas as pd
 from src import figures as F
 from src.data import ROOT, clean_features, load_secom, phase1_mask
 from src.model import compare_models, evaluate, make_models, time_split, walk_forward
+from src.powerbi_export import export_extras
 from src.rootcause import defect_pareto, rf_importance, univariate_screen
 from src.spc import RULES, capability_study, p_chart, run_imr
 
@@ -113,6 +114,7 @@ def main():
     wf.to_csv(PBI / "model_walk_forward_windows.csv", index=False)
     imp.rename_axis("feature").reset_index().merge(uni, on="feature").to_csv(
         PBI / "feature_ranking.csv", index=False)
+    export_extras(PBI)
 
     # 9. Summary ------------------------------------------------------------
     summary = {

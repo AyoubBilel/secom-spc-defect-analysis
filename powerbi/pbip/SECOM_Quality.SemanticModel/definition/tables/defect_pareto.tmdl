@@ -1,0 +1,118 @@
+table defect_pareto
+	lineageTag: f06ed03d-8b59-41c4-ba28-9eec0dc98a6e
+
+	measure 'Share of Excess Signals' = CALCULATE(SUM(defect_pareto[pct_of_signals]) / 100, defect_pareto[rank] <= 15)
+		formatString: 0.0%
+		lineageTag: cdbe9acf-1de1-4ff5-82a7-ea681316cc03
+
+	measure 'Cumulative %' = CALCULATE(MAX(defect_pareto[cumulative_pct]) / 100, defect_pareto[rank] <= 15)
+		formatString: 0%
+		lineageTag: 1824cfef-3b7f-4003-8e65-16208fee63f9
+
+	measure 'Excess Signals' = CALCULATE(SUM(defect_pareto[excess_signals]), defect_pareto[rank] <= 15)
+		formatString: 0.0
+		lineageTag: f0301602-2f13-4d3c-b4fd-a8ad0f44471c
+
+	measure 'Failed Units with Signal' = CALCULATE(SUM(defect_pareto[failed_units_with_signal]), defect_pareto[rank] <= 15)
+		formatString: #,0
+		lineageTag: 9148418e-3d3a-4043-a5dc-09aefa4227b1
+
+	measure 'Signal Lift' = CALCULATE(MAX(defect_pareto[lift]), defect_pareto[rank] <= 15)
+		formatString: 0.00"x"
+		lineageTag: 18fdb433-a442-4221-8d4e-56f7b47b6f24
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eea6264-3bbb-46ae-a4f2-b925e6357f62
+		summarizeBy: none
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = User
+
+	column feature
+		dataType: string
+		lineageTag: 70441b39-0dc6-4f32-b6c6-44a496b83339
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = User
+
+	column failed_units_with_signal
+		dataType: int64
+		formatString: 0
+		lineageTag: 89266bfb-dbc4-4c50-adf6-5b6b8d08bf20
+		summarizeBy: none
+		sourceColumn: failed_units_with_signal
+
+		annotation SummarizationSetBy = User
+
+	column passed_units_with_signal
+		dataType: int64
+		formatString: 0
+		lineageTag: ddfec8ff-bc14-49aa-86dc-ca2e723b33aa
+		summarizeBy: none
+		sourceColumn: passed_units_with_signal
+
+		annotation SummarizationSetBy = User
+
+	column fail_signal_rate
+		dataType: double
+		lineageTag: 42c3c4c5-002e-4f4d-bc30-40b22649cc64
+		summarizeBy: none
+		sourceColumn: fail_signal_rate
+
+		annotation SummarizationSetBy = User
+
+	column pass_signal_rate
+		dataType: double
+		lineageTag: 6f17ac79-302f-4c51-b5e7-aec94e8122f7
+		summarizeBy: none
+		sourceColumn: pass_signal_rate
+
+		annotation SummarizationSetBy = User
+
+	column lift
+		dataType: double
+		lineageTag: 7a2cf3e0-ef11-45f2-b0d8-92c811bfab9c
+		summarizeBy: none
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = User
+
+	column excess_signals
+		dataType: double
+		lineageTag: e8f84133-6619-42ad-bdb5-0fb57134ced8
+		summarizeBy: none
+		sourceColumn: excess_signals
+
+		annotation SummarizationSetBy = User
+
+	column pct_of_signals
+		dataType: double
+		lineageTag: 47f7f3b1-37fb-4966-8683-13c33fbcc834
+		summarizeBy: none
+		sourceColumn: pct_of_signals
+
+		annotation SummarizationSetBy = User
+
+	column cumulative_pct
+		dataType: double
+		lineageTag: 5212cc7a-35ab-4660-a3ab-53c152853cd2
+		summarizeBy: none
+		sourceColumn: cumulative_pct
+
+		annotation SummarizationSetBy = User
+
+	partition defect_pareto = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "defect_pareto.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rank", Int64.Type}, {"feature", type text}, {"failed_units_with_signal", Int64.Type}, {"passed_units_with_signal", Int64.Type}, {"fail_signal_rate", type number}, {"pass_signal_rate", type number}, {"lift", type number}, {"excess_signals", type number}, {"pct_of_signals", type number}, {"cumulative_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

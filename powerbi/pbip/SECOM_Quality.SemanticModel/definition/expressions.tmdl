@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\bilel\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\aafebeea-630f-4a5c-9f7a-87d2f248cba0\6c731ffd-c6de-44a1-86c1-09988d814394\scratch-2026-12-10-2a89f7\secom-quality-analysis\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4e732067-5ba3-4472-a738-78112431621b
+
+	annotation PBI_ResultType = Text
+

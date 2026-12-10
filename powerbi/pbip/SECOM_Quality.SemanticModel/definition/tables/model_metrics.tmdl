@@ -1,0 +1,163 @@
+table model_metrics
+	lineageTag: 7fd58242-3765-4e6e-9067-1d5e83172b77
+
+	measure 'Shuffled CV ROC-AUC' = AVERAGE(model_metrics[cv_roc_auc])
+		formatString: 0.00
+		lineageTag: 3076fd98-6dff-4781-b251-567354b83353
+
+	measure 'Walk-forward ROC-AUC' = AVERAGE(model_metrics[wf_mean_roc_auc])
+		formatString: 0.00
+		lineageTag: 1be968ad-0352-4b4c-a13c-a1a4aae19c95
+
+	measure 'Walk-forward PR-AUC' = AVERAGE(model_metrics[wf_mean_pr_auc])
+		formatString: 0.000
+		lineageTag: 47889766-fb5e-4d43-ac36-8af318e07913
+
+	measure 'Recall Rate' = AVERAGE(model_metrics[recall])
+		formatString: 0.0%
+		lineageTag: 397b601a-cec3-4fe2-8501-9427227ab1b5
+
+	measure 'Precision Rate' = AVERAGE(model_metrics[precision])
+		formatString: 0.0%
+		lineageTag: 57f35a56-a9c9-4bc4-b46e-491a6a64faf0
+
+	measure 'Units Flagged %' = AVERAGE(model_metrics[flagged_pct]) / 100
+		formatString: 0.0%
+		lineageTag: 5f11c400-bb89-4421-8deb-9a04d604b95e
+
+	column model
+		dataType: string
+		lineageTag: 0369b7e6-0e39-4768-a47b-04167d70836b
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column cv_roc_auc
+		dataType: double
+		lineageTag: 1c67db19-dc58-48f5-9176-4640dbfdf3aa
+		summarizeBy: none
+		sourceColumn: cv_roc_auc
+
+		annotation SummarizationSetBy = User
+
+	column cv_pr_auc
+		dataType: double
+		lineageTag: cf37fefc-1f92-47eb-ad93-8da263bd94c3
+		summarizeBy: none
+		sourceColumn: cv_pr_auc
+
+		annotation SummarizationSetBy = User
+
+	column wf_mean_roc_auc
+		dataType: double
+		lineageTag: 3c9e6816-bb0f-4fad-a269-d8d65d32a244
+		summarizeBy: none
+		sourceColumn: wf_mean_roc_auc
+
+		annotation SummarizationSetBy = User
+
+	column wf_mean_pr_auc
+		dataType: double
+		lineageTag: e3461908-c1c2-439d-92aa-3d3f51c85eab
+		summarizeBy: none
+		sourceColumn: wf_mean_pr_auc
+
+		annotation SummarizationSetBy = User
+
+	column wf_pooled_roc_auc
+		dataType: double
+		lineageTag: 1827543b-5c85-46c4-9e13-6cb5c3c853c1
+		summarizeBy: none
+		sourceColumn: wf_pooled_roc_auc
+
+		annotation SummarizationSetBy = User
+
+	column wf_pooled_pr_auc
+		dataType: double
+		lineageTag: 5e0acfce-d1aa-4de3-8b2e-82444fe93f04
+		summarizeBy: none
+		sourceColumn: wf_pooled_pr_auc
+
+		annotation SummarizationSetBy = User
+
+	column recall
+		dataType: double
+		lineageTag: 3110dce5-21df-4bdc-9f7a-f2ad9e1180ec
+		summarizeBy: none
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = User
+
+	column precision
+		dataType: double
+		lineageTag: ca8577af-9a50-44c0-8d12-b3ca468535f9
+		summarizeBy: none
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = User
+
+	column flagged_pct
+		dataType: double
+		lineageTag: d56da2ef-28d2-4bf7-a935-62a0005ac131
+		summarizeBy: none
+		sourceColumn: flagged_pct
+
+		annotation SummarizationSetBy = User
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: 168d3585-d563-4e6a-ae5d-2bcc838e00d5
+		summarizeBy: none
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = User
+
+	column fp
+		dataType: int64
+		formatString: 0
+		lineageTag: d9279275-1bf5-413a-90de-19b7e9d8c873
+		summarizeBy: none
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = User
+
+	column fn
+		dataType: int64
+		formatString: 0
+		lineageTag: b64ba27e-2b2e-4722-bf29-f88568fed332
+		summarizeBy: none
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = User
+
+	column tn
+		dataType: int64
+		formatString: 0
+		lineageTag: 61daeb52-045c-459d-9bc3-4c8ee3181bbc
+		summarizeBy: none
+		sourceColumn: tn
+
+		annotation SummarizationSetBy = User
+
+	column base_fail_rate
+		dataType: double
+		lineageTag: 85091fb4-3deb-40ca-8ed8-eaf04480779a
+		summarizeBy: none
+		sourceColumn: base_fail_rate
+
+		annotation SummarizationSetBy = User
+
+	partition model_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"cv_roc_auc", type number}, {"cv_pr_auc", type number}, {"wf_mean_roc_auc", type number}, {"wf_mean_pr_auc", type number}, {"wf_pooled_roc_auc", type number}, {"wf_pooled_pr_auc", type number}, {"recall", type number}, {"precision", type number}, {"flagged_pct", type number}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"fn", Int64.Type}, {"tn", Int64.Type}, {"base_fail_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

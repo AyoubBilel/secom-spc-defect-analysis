@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3v03",
+  "position": {
+    "x": 24,
+    "y": 408,
+    "z": 3000,
+    "height": 288,
+    "width": 760,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "defect_pareto"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "defect_pareto.rank",
+              "nativeQueryRef": "rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "defect_pareto"
+                    }
+                  },
+                  "Property": "feature"
+                }
+              },
+              "queryRef": "defect_pareto.feature",
+              "nativeQueryRef": "feature"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "defect_pareto"
+                    }
+                  },
+                  "Property": "Failed Units with Signal"
+                }
+              },
+              "queryRef": "defect_pareto.Failed Units with Signal",
+              "nativeQueryRef": "Failed Units with Signal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "defect_pareto"
+                    }
+                  },
+                  "Property": "Excess Signals"
+                }
+              },
+              "queryRef": "defect_pareto.Excess Signals",
+              "nativeQueryRef": "Excess Signals"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "defect_pareto"
+                    }
+                  },
+                  "Property": "Signal Lift"
+                }
+              },
+              "queryRef": "defect_pareto.Signal Lift",
+              "nativeQueryRef": "Signal Lift"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "defect_pareto"
+                  }
+                },
+                "Property": "rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 15 defect-associated sensors (lift = fail signal rate / pass signal rate)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

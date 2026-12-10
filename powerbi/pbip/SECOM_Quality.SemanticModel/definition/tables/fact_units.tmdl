@@ -1,0 +1,189 @@
+table fact_units
+	lineageTag: e8d49247-8a5b-4d5f-998e-554b832a711b
+
+	measure 'Total Units' = COUNTROWS(fact_units)
+		formatString: #,0
+		lineageTag: fd42e6de-0029-4399-b099-025b72fcc54e
+
+	measure 'Failed Units' = SUM(fact_units[is_fail])
+		formatString: #,0
+		lineageTag: 2d877d72-0fa4-433f-a79a-538e14fd8a27
+
+	measure 'Fail Rate' = DIVIDE([Failed Units], [Total Units])
+		formatString: 0.0%
+		lineageTag: 64844e5c-22b5-42fb-9d68-90822e927732
+
+	measure Yield = 1 - [Fail Rate]
+		formatString: 0.0%
+		lineageTag: 80b4f279-09dd-4ef2-9220-c59702bc7881
+
+	measure 'Scored Units' = CALCULATE([Total Units], NOT ISBLANK(fact_units[window]))
+		formatString: #,0
+		lineageTag: 922a6398-eb4a-4ac0-ab7b-c1aae0d1f571
+
+	measure 'Flagged Units' = CALCULATE([Total Units], fact_units[predicted_fail] = 1)
+		formatString: #,0
+		lineageTag: 30b8f9c2-db20-4397-b071-00f2649c2288
+
+	measure 'Caught Failures' = CALCULATE([Failed Units], fact_units[predicted_fail] = 1)
+		formatString: #,0
+		lineageTag: d243012c-c23c-4a64-9cc0-c53dc1f8cab7
+
+	measure 'Model Recall' = DIVIDE([Caught Failures], CALCULATE([Failed Units], NOT ISBLANK(fact_units[window])))
+		formatString: 0.0%
+		lineageTag: 6d416b77-b5b1-479c-b15c-2e0055fcbff8
+
+	measure 'Model Precision' = DIVIDE([Caught Failures], [Flagged Units])
+		formatString: 0.0%
+		lineageTag: 64fdcb3c-d97d-403c-8cb3-e2dc99519da6
+
+	measure 'Backtest Fail Rate' = CALCULATE([Fail Rate], NOT ISBLANK(fact_units[window]))
+		formatString: 0.0%
+		lineageTag: 8b833cbb-3fb8-48c6-ad69-47efa96091a2
+
+	measure 'Precision Lift' = DIVIDE([Model Precision], [Backtest Fail Rate])
+		formatString: 0.0"x"
+		lineageTag: 87dd6396-dfdf-4e40-b788-6c913e50959e
+
+	measure 'Risk Score' = CALCULATE(MAX(fact_units[fail_probability]), fact_units[predicted_fail] = 1)
+		formatString: 0.000
+		lineageTag: be683752-6029-438e-9e67-2af0de4232b9
+
+	column unit_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cccf6eb7-6c3a-4b8d-9424-a0cd6f089515
+		summarizeBy: none
+		sourceColumn: unit_id
+
+		annotation SummarizationSetBy = User
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2ee566ff-29fe-48d6-9711-a3c0054be38d
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = User
+
+	column is_fail
+		dataType: int64
+		formatString: 0
+		lineageTag: b521d269-08a4-4d2e-9aab-f776e06b1802
+		summarizeBy: none
+		sourceColumn: is_fail
+
+		annotation SummarizationSetBy = User
+
+	column F059
+		dataType: double
+		lineageTag: 5d3be410-10fc-4405-8f59-9b4c155ceb2b
+		summarizeBy: none
+		sourceColumn: F059
+
+		annotation SummarizationSetBy = User
+
+	column F519
+		dataType: double
+		lineageTag: edff5964-3905-403c-b81c-aaec87e6c10e
+		summarizeBy: none
+		sourceColumn: F519
+
+		annotation SummarizationSetBy = User
+
+	column F247
+		dataType: double
+		lineageTag: 66ee8450-843e-4ec7-8400-a56f23b9acb2
+		summarizeBy: none
+		sourceColumn: F247
+
+		annotation SummarizationSetBy = User
+
+	column F341
+		dataType: double
+		lineageTag: dd95e422-8df1-4787-ba0c-119a5a740f23
+		summarizeBy: none
+		sourceColumn: F341
+
+		annotation SummarizationSetBy = User
+
+	column F205
+		dataType: double
+		lineageTag: 4434e4f8-02b1-4ed9-9827-2583b0581406
+		summarizeBy: none
+		sourceColumn: F205
+
+		annotation SummarizationSetBy = User
+
+	column F033
+		dataType: double
+		lineageTag: 8c3d3bc9-e99b-4748-bf17-3b79ef1ad439
+		summarizeBy: none
+		sourceColumn: F033
+
+		annotation SummarizationSetBy = User
+
+	column result
+		dataType: string
+		lineageTag: 41d94501-8d3a-4602-9381-0ad7e3a6b9bf
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: caa7c924-7a6c-4b3c-bd5b-292a64bf69f5
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column phase
+		dataType: string
+		lineageTag: 1dcfa894-98ee-4c6d-9084-c0a54e1ffcc3
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = User
+
+	column window
+		dataType: double
+		lineageTag: 3312f639-1557-4459-a41d-22b5db98e1ef
+		summarizeBy: none
+		sourceColumn: window
+
+		annotation SummarizationSetBy = User
+
+	column fail_probability
+		dataType: double
+		lineageTag: 77ce5118-95a6-4a97-a675-e2bb25bb9f65
+		summarizeBy: none
+		sourceColumn: fail_probability
+
+		annotation SummarizationSetBy = User
+
+	column predicted_fail
+		dataType: double
+		lineageTag: 02d1f140-27ee-4e7c-b428-cd832b6e078f
+		summarizeBy: none
+		sourceColumn: predicted_fail
+
+		annotation SummarizationSetBy = User
+
+	partition fact_units = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_units.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"unit_id", Int64.Type}, {"timestamp", type datetime}, {"is_fail", Int64.Type}, {"F059", type number}, {"F519", type number}, {"F247", type number}, {"F341", type number}, {"F205", type number}, {"F033", type number}, {"result", type text}, {"date", type date}, {"phase", type text}, {"window", type number}, {"fail_probability", type number}, {"predicted_fail", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

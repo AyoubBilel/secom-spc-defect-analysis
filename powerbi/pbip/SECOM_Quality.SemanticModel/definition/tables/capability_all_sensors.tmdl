@@ -1,0 +1,148 @@
+table capability_all_sensors
+	lineageTag: a95bea25-d355-4391-9446-fe43da488903
+
+	measure Sensors = COUNTROWS(capability_all_sensors)
+		formatString: #,0
+		lineageTag: 9fa7a1e7-b4c8-4c7a-80ca-a3279ad58869
+
+	measure 'Sensors Not Capable' = CALCULATE([Sensors], capability_all_sensors[cpk] < 1.33)
+		formatString: #,0
+		lineageTag: 43fad27c-7da9-475f-9538-878b343bf8ed
+
+	measure 'Median Cpk' = MEDIAN(capability_all_sensors[cpk])
+		formatString: 0.00
+		lineageTag: de02576c-c353-4a78-8aed-fa5071e357d1
+
+	column feature
+		dataType: string
+		lineageTag: 5d63c341-15cc-462f-a352-ef39ce488207
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = User
+
+	column lsl
+		dataType: double
+		lineageTag: d7f6a12c-0293-4dff-9751-73af610dcf46
+		summarizeBy: none
+		sourceColumn: lsl
+
+		annotation SummarizationSetBy = User
+
+	column usl
+		dataType: double
+		lineageTag: 4ab89e09-5c2d-4d4f-887a-3ed903b2d931
+		summarizeBy: none
+		sourceColumn: usl
+
+		annotation SummarizationSetBy = User
+
+	column baseline_mean
+		dataType: double
+		lineageTag: 2df451e1-2a1d-4a4f-b9bb-51d3c7c89bb2
+		summarizeBy: none
+		sourceColumn: baseline_mean
+
+		annotation SummarizationSetBy = User
+
+	column mean
+		dataType: double
+		lineageTag: ef808928-f6a1-4f23-95a7-0867e785ff5c
+		summarizeBy: none
+		sourceColumn: mean
+
+		annotation SummarizationSetBy = User
+
+	column sigma_within
+		dataType: double
+		lineageTag: 00a517de-2c4d-41dd-8242-da8976bdcac3
+		summarizeBy: none
+		sourceColumn: sigma_within
+
+		annotation SummarizationSetBy = User
+
+	column sigma_overall
+		dataType: double
+		lineageTag: e48e4e28-d10f-42ed-8020-ed47e2ed9095
+		summarizeBy: none
+		sourceColumn: sigma_overall
+
+		annotation SummarizationSetBy = User
+
+	column cp
+		dataType: double
+		lineageTag: 17c101e9-fd65-4b09-90d5-24ea5d1d3e95
+		summarizeBy: none
+		sourceColumn: cp
+
+		annotation SummarizationSetBy = User
+
+	column cpk
+		dataType: double
+		lineageTag: 25f4027b-111e-4982-a1e7-45bd6250f695
+		summarizeBy: none
+		sourceColumn: cpk
+
+		annotation SummarizationSetBy = User
+
+	column pp
+		dataType: double
+		lineageTag: fa45262e-a582-4de6-81f3-d5f22edd7255
+		summarizeBy: none
+		sourceColumn: pp
+
+		annotation SummarizationSetBy = User
+
+	column ppk
+		dataType: double
+		lineageTag: 95194d04-dc35-4b00-b4ee-b388462b743c
+		summarizeBy: none
+		sourceColumn: ppk
+
+		annotation SummarizationSetBy = User
+
+	column ppm_expected
+		dataType: double
+		lineageTag: 69de66b6-f13b-4262-88b2-617764dd640b
+		summarizeBy: none
+		sourceColumn: ppm_expected
+
+		annotation SummarizationSetBy = User
+
+	column ppm_observed
+		dataType: double
+		lineageTag: 6e7d4820-3a33-4dea-aadd-c45c6b4b238a
+		summarizeBy: none
+		sourceColumn: ppm_observed
+
+		annotation SummarizationSetBy = User
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: 87967344-ebf0-4126-b285-2453fe1de842
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column cpk_status
+		dataType: string
+		lineageTag: 398fc727-258d-423e-a02b-27ae60981af7
+		summarizeBy: none
+		sourceColumn: cpk_status
+
+		annotation SummarizationSetBy = User
+
+	partition capability_all_sensors = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "capability_all_sensors.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"feature", type text}, {"lsl", type number}, {"usl", type number}, {"baseline_mean", type number}, {"mean", type number}, {"sigma_within", type number}, {"sigma_overall", type number}, {"cp", type number}, {"cpk", type number}, {"pp", type number}, {"ppk", type number}, {"ppm_expected", type number}, {"ppm_observed", type number}, {"n", Int64.Type}, {"cpk_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

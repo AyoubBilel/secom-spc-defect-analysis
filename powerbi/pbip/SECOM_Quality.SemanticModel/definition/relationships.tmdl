@@ -1,0 +1,4 @@
+relationship 6f9936f9-65e0-499e-957b-7eac778fbd89
+	fromColumn: spc_points.feature
+	toColumn: key_sensors.feature
+

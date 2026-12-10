@@ -1,0 +1,217 @@
+table key_sensors
+	lineageTag: 9fc292c3-4245-4040-9e42-885b570dfdaa
+
+	measure 'Cp Index' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(key_sensors[cp]), key_sensors[feature] = f)
+		formatString: 0.00
+		lineageTag: 36708a5e-383b-48b6-844c-61d4a93bf9c6
+
+	measure 'Cpk Index' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(key_sensors[cpk]), key_sensors[feature] = f)
+		formatString: 0.00
+		lineageTag: 65ebf086-71ec-4995-9d5d-e91a2c1baf70
+
+	measure 'Pp Index' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(key_sensors[pp]), key_sensors[feature] = f)
+		formatString: 0.00
+		lineageTag: 4f8f9b6a-0d2c-485c-ac6c-60be3d94ce4c
+
+	measure 'Ppk Index' = VAR f = IF(HASONEVALUE(key_sensors[feature]), VALUES(key_sensors[feature]), "F059") RETURN CALCULATE(AVERAGE(key_sensors[ppk]), key_sensors[feature] = f)
+		formatString: 0.00
+		lineageTag: 1077545c-ca63-484f-a691-c45e34397b9d
+
+	measure 'Observed PPM' = AVERAGE(key_sensors[ppm_observed])
+		formatString: #,0
+		lineageTag: 0681e571-c3d5-453a-8d27-6c7d84bf8a48
+
+	column feature
+		dataType: string
+		lineageTag: 95a4c9b6-842a-433d-a9f5-3317b4a25d42
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = User
+
+	column importance_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: dbc91497-bc7d-47de-8297-08bf85505d59
+		summarizeBy: none
+		sourceColumn: importance_rank
+
+		annotation SummarizationSetBy = User
+
+	column center
+		dataType: double
+		lineageTag: e4d260c2-43b1-43e2-964f-8ce42cccd95c
+		summarizeBy: none
+		sourceColumn: center
+
+		annotation SummarizationSetBy = User
+
+	column sigma
+		dataType: double
+		lineageTag: 5d035679-af2a-439e-b2f3-25fea8e0a97e
+		summarizeBy: none
+		sourceColumn: sigma
+
+		annotation SummarizationSetBy = User
+
+	column ucl
+		dataType: double
+		lineageTag: a8590173-b4e2-469a-a012-3b24037f4b97
+		summarizeBy: none
+		sourceColumn: ucl
+
+		annotation SummarizationSetBy = User
+
+	column lcl
+		dataType: double
+		lineageTag: cec25a6d-3450-438d-b49a-ae3e97391366
+		summarizeBy: none
+		sourceColumn: lcl
+
+		annotation SummarizationSetBy = User
+
+	column mr_bar
+		dataType: double
+		lineageTag: a276e816-77d4-43a8-bddb-c7baa49a13f7
+		summarizeBy: none
+		sourceColumn: mr_bar
+
+		annotation SummarizationSetBy = User
+
+	column mr_ucl
+		dataType: double
+		lineageTag: bebc2b61-553f-48a8-aa4d-d76ad936f3c8
+		summarizeBy: none
+		sourceColumn: mr_ucl
+
+		annotation SummarizationSetBy = User
+
+	column rule1_beyond_3sigma
+		dataType: int64
+		formatString: 0
+		lineageTag: eb4d7d00-68ef-46a4-a5ed-fe28c2b708cc
+		summarizeBy: none
+		sourceColumn: rule1_beyond_3sigma
+
+		annotation SummarizationSetBy = User
+
+	column rule2_2of3_beyond_2sigma
+		dataType: int64
+		formatString: 0
+		lineageTag: 48267b6e-190a-4571-9943-5a741e73e24e
+		summarizeBy: none
+		sourceColumn: rule2_2of3_beyond_2sigma
+
+		annotation SummarizationSetBy = User
+
+	column rule3_4of5_beyond_1sigma
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a5ebd96-7faa-45db-99f5-8b5e4cf3cad6
+		summarizeBy: none
+		sourceColumn: rule3_4of5_beyond_1sigma
+
+		annotation SummarizationSetBy = User
+
+	column rule4_8_same_side
+		dataType: int64
+		formatString: 0
+		lineageTag: ec15ce37-4b96-4be1-981d-938a342a2d6b
+		summarizeBy: none
+		sourceColumn: rule4_8_same_side
+
+		annotation SummarizationSetBy = User
+
+	column points
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e691653-4e99-4840-bb6f-a28f9ac6ac61
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	column pct_flagged_phase2
+		dataType: double
+		lineageTag: 196ff073-256e-420a-a6a1-683da088fa77
+		summarizeBy: none
+		sourceColumn: pct_flagged_phase2
+
+		annotation SummarizationSetBy = User
+
+	column lsl
+		dataType: double
+		lineageTag: 4e0d57ff-0683-454d-8708-fb1f99eaaa30
+		summarizeBy: none
+		sourceColumn: lsl
+
+		annotation SummarizationSetBy = User
+
+	column usl
+		dataType: double
+		lineageTag: 6e8bc98d-a628-4f76-b176-d51ecc0e8356
+		summarizeBy: none
+		sourceColumn: usl
+
+		annotation SummarizationSetBy = User
+
+	column cp
+		dataType: double
+		lineageTag: 9e606b75-1345-454a-9e4e-543738ddbe53
+		summarizeBy: none
+		sourceColumn: cp
+
+		annotation SummarizationSetBy = User
+
+	column cpk
+		dataType: double
+		lineageTag: 08da47e0-5920-4d59-9a71-6b0e8dc01f33
+		summarizeBy: none
+		sourceColumn: cpk
+
+		annotation SummarizationSetBy = User
+
+	column pp
+		dataType: double
+		lineageTag: 289aee41-facc-4e18-8a87-1c17097b6456
+		summarizeBy: none
+		sourceColumn: pp
+
+		annotation SummarizationSetBy = User
+
+	column ppk
+		dataType: double
+		lineageTag: 440d5568-a65d-409c-83fc-726524128674
+		summarizeBy: none
+		sourceColumn: ppk
+
+		annotation SummarizationSetBy = User
+
+	column ppm_observed
+		dataType: double
+		lineageTag: df94a01f-a55a-459d-ae75-1aab1c7c316a
+		summarizeBy: none
+		sourceColumn: ppm_observed
+
+		annotation SummarizationSetBy = User
+
+	column cpk_status
+		dataType: string
+		lineageTag: b634de19-8fc7-4374-81b9-10f66ce75ab1
+		summarizeBy: none
+		sourceColumn: cpk_status
+
+		annotation SummarizationSetBy = User
+
+	partition key_sensors = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "key_sensors.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"feature", type text}, {"importance_rank", Int64.Type}, {"center", type number}, {"sigma", type number}, {"ucl", type number}, {"lcl", type number}, {"mr_bar", type number}, {"mr_ucl", type number}, {"rule1_beyond_3sigma", Int64.Type}, {"rule2_2of3_beyond_2sigma", Int64.Type}, {"rule3_4of5_beyond_1sigma", Int64.Type}, {"rule4_8_same_side", Int64.Type}, {"points", Int64.Type}, {"pct_flagged_phase2", type number}, {"lsl", type number}, {"usl", type number}, {"cp", type number}, {"cpk", type number}, {"pp", type number}, {"ppk", type number}, {"ppm_observed", type number}, {"cpk_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

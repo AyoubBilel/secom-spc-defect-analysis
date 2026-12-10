@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2v08",
+  "position": {
+    "x": 736,
+    "y": 476,
+    "z": 8000,
+    "height": 228,
+    "width": 520,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "key_sensors"
+                    }
+                  },
+                  "Property": "feature"
+                }
+              },
+              "queryRef": "key_sensors.feature",
+              "nativeQueryRef": "feature"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "key_sensors"
+                    }
+                  },
+                  "Property": "Cp Index"
+                }
+              },
+              "queryRef": "key_sensors.Cp Index",
+              "nativeQueryRef": "Cp Index"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "key_sensors"
+                    }
+                  },
+                  "Property": "Cpk Index"
+                }
+              },
+              "queryRef": "key_sensors.Cpk Index",
+              "nativeQueryRef": "Cpk Index"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "key_sensors"
+                    }
+                  },
+                  "Property": "Ppk Index"
+                }
+              },
+              "queryRef": "key_sensors.Ppk Index",
+              "nativeQueryRef": "Ppk Index"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "key_sensors"
+                    }
+                  },
+                  "Property": "cpk_status"
+                }
+              },
+              "queryRef": "key_sensors.cpk_status",
+              "nativeQueryRef": "cpk_status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "key_sensors"
+                  }
+                },
+                "Property": "feature"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Capability of the 6 key sensors (proxy specs: baseline ± 4σ)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
