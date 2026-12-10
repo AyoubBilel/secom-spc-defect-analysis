@@ -2,7 +2,7 @@
 
 **Quality engineering on real factory data:** statistical process control (SPC), process capability (Cp/Cpk),
 root-cause analysis with a defect Pareto, and a machine-learning model that flags units likely to fail,
-and a 4-page Power BI dashboard.
+plus a 4-page Power BI dashboard.
 
 `Python` · `pandas` · `scikit-learn` · `SciPy` · `matplotlib` · `Power BI` · `DAX` · `SPC` · `Six Sigma`
 
